@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite-dimensional quantum channel $\\mathcal N\\colon A\\to B$ for which the complete contraction coefficient for Umegaki relative entropy is strictly smaller than its conditional contraction coefficient, $\\eta_{D_{\\mathrm U}}^c(\\mathcal N)<\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)$?",
+      "id": "strict-separation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (A B : Type) (fA : Fintype A) (dA : DecidableEq A)\n    (fB : Fintype B) (dB : DecidableEq B),\n    letI := fA\n    letI := dA\n    letI := fB\n    letI := dB\n    ∃ (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n      (hΦ : TracePreserving Φ),\n      sSup (insert 0 (HGNWUmegakiGap.completeRatios Φ hΦ)) <\n        sSup (insert 0 (HGNWUmegakiGap.conditionalRatios Φ hΦ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its input and output dimensions are arbitrary positive finite integers. Each supremum ranges over all finite-dimensional quantum reference systems and all admissible pairs of joint density operators, including singular states. The reference dimension has no fixed upper bound.",
+      "id": "finite-systems-and-states",
+      "lean_fragment": "/-- A density matrix may be singular. -/\ndef HGNWUmegakiGap.State (A : Type) [Fintype A] [DecidableEq A] :=\n  {ρ : CStarMatrix A A ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite-dimensional quantum reference $R$, let $\\rho'$ and $\\sigma'$ be the outputs of $\\operatorname{id}_R\\otimes\\mathcal N$ on $\\rho_{RA}$ and $\\sigma_{RA}$.",
+      "id": "reference-amplification",
+      "lean_fragment": "/-- Apply the channel entrywise to the reference-indexed blocks. -/\nnoncomputable def HGNWUmegakiGap.jointOutput {R A B : Type}\n    [Fintype R] [DecidableEq R]\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (hΦ : TracePreserving Φ) (ρ : State (R × A)) : State (R × B) := by\n  let X := (blocks R A).symm ρ.val\n  have hX : 0 ≤ X := map_nonneg (blocks R A).symm ρ.property.1\n  refine ⟨blocks R B (X.map Φ), ?_, ?_⟩\n  · exact map_nonneg (blocks R B) (CompletelyPositiveMap.map_cstarMatrix_nonneg Φ X hX)\n  · calc\n      Matrix.trace (blocks R B (X.map Φ)) = ∑ i : R, Matrix.trace (Φ (X i i)) := by\n        change (∑ p : R × B, (blocks R B (X.map Φ)) p p) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho_R$ and $\\sigma_R$ be the reference marginals, and write $m=D_{\\mathrm U}(\\rho_R\\Vert\\sigma_R)$.",
+      "id": "reference-marginals",
+      "lean_fragment": "/-- Trace out the channel input, retaining the reference state. -/\nnoncomputable def HGNWUmegakiGap.marginal {R A : Type}\n    [Fintype R] [DecidableEq R] [Fintype A] [DecidableEq A]\n    (ρ : State (R × A)) : State R := by\n  let X := CStarMatrix.ofMatrix.symm ρ.val\n  let M : Matrix R R ℂ := fun i j => ∑ a : A, X (i, a) (j, a)\n  refine ⟨CStarMatrix.ofMatrix M, ?_, ?_⟩\n  · have hX : X.PosSemidef := Matrix.nonneg_iff_posSemidef.mp\n        (map_nonneg CStarMatrix.ofMatrixStarAlgEquiv.symm ρ.property.1)\n    have hM : M = ∑ a : A, X.submatrix (fun i => (i, a)) (fun j => (j, a)) := by\n      ext i j\n      simp [M, Matrix.sum_apply, Matrix.submatrix_apply]\n    apply map_nonneg CStarMatrix.ofMatrixStarAlgEquiv\n    apply Matrix.PosSemidef.nonneg\n    rw [hM]\n    exact Matrix.posSemidef_sum _ (fun a _ => hX.submatrix (fun i => (i, a)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Umegaki relative entropy is $D_{\\mathrm U}(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\bigl[\\rho(\\log\\rho-\\log\\sigma)\\bigr]$ on $\\operatorname{supp}\\rho\\subseteq\\operatorname{supp}\\sigma$, using the logarithms on the corresponding supports, and is $+\\infty$ otherwise.",
+      "id": "support-and-relative-entropy",
+      "lean_fragment": "/-- Reverse inclusion of the nullspaces is inclusion of the supports. -/\ndef HGNWUmegakiGap.supportContained {A : Type} [Fintype A] [DecidableEq A]\n    (ρ σ : State A) : Prop :=\n  {v : A → ℂ | Matrix.mulVec σ.val v = 0} ⊆\n    {v : A → ℂ | Matrix.mulVec ρ.val v = 0}\n\n/-- The trace-log expression on pairs with finite Umegaki relative entropy. -/\nnoncomputable def HGNWUmegakiGap.finiteEntropy {A : Type} [Fintype A] [DecidableEq A]\n    (ρ σ : State A) : ℝ :=\n  (Matrix.trace (ρ.val * (CFC.log ρ.val - CFC.log σ.val))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\eta_{D_{\\mathrm U}}^c(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\\rho_R=\\sigma_R}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')}{D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})},",
+      "id": "complete-ratios",
+      "lean_fragment": "noncomputable def HGNWUmegakiGap.completeRatios {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (hΦ : TracePreserving Φ) : Set ℝ :=\n  {x | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n    letI := fR\n    letI := dR\n    ∃ ρ σ : State (R × A),\n      supportContained ρ σ ∧ marginal ρ = marginal σ ∧ 0 < finiteEntropy ρ σ ∧\n      x = finiteEntropy (jointOutput Φ hΦ ρ) (jointOutput Φ hΦ σ) / finiteEntropy ρ σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)=\n\\sup_{R,\\rho_{RA},\\sigma_{RA}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')-m}\n     {D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})-m}.",
+      "id": "conditional-ratios",
+      "lean_fragment": "noncomputable def HGNWUmegakiGap.conditionalRatios {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (hΦ : TracePreserving Φ) : Set ℝ :=\n  {x | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n    letI := fR\n    letI := dR\n    ∃ ρ σ : State (R × A),\n      supportContained ρ σ ∧ 0 < conditionalDeficit ρ σ ∧\n      x = conditionalDeficit (jointOutput Φ hΦ ρ) (jointOutput Φ hΦ σ) /\n        conditionalDeficit ρ σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Keep pairs with finite joint input divergence and a strictly positive denominator in each ratio. For these pairs, relative entropy is finite on the outputs and the reference marginals by data processing. The channel preserves the reference marginals.",
+      "id": "admissibility",
+      "lean_fragment": "    ∃ ρ σ : State (R × A),\n      supportContained ρ σ ∧ marginal ρ = marginal σ ∧ 0 < finiteEntropy ρ σ ∧\n      x = finiteEntropy (jointOutput Φ hΦ ρ) (jointOutput Φ hΦ σ) / finiteEntropy ρ σ}\n\nnoncomputable def HGNWUmegakiGap.conditionalRatios {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (hΦ : TracePreserving Φ) : Set ℝ :=\n  {x | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n    letI := fR\n    letI := dR\n    ∃ ρ σ : State (R × A),\n      supportContained ρ σ ∧ 0 < conditionalDeficit ρ σ ∧\n      x = conditionalDeficit (jointOutput Φ hΦ ρ) (jointOutput Φ hΦ σ) /\n        conditionalDeficit ρ σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assign value zero to an empty optimization.",
+      "id": "empty-supremum",
+      "lean_fragment": "      sSup (insert 0 (HGNWUmegakiGap.completeRatios Φ hΦ)) <\n        sSup (insert 0 (HGNWUmegakiGap.conditionalRatios Φ hΦ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d32bdd2ee0eba0ac8c8a27e420977a7826948813",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the existence of a finite quantum channel with strict separation for Umegaki relative entropy. It preserves the support restriction, the positive denominator rules and the zero value for an empty optimization.",
+      "credit": "Christoph Hirche, Ian George, Theshani Nuradha, and Mark M. Wilde singled out relative entropy in the second bullet of Section Nine of the first arXiv version. Trureturing subsequently proved equality of the complete and conditional Umegaki coefficients for every finite quantum channel.",
+      "motivation": "A channel acting on one subsystem can be compared on joint states with arbitrary finite quantum references. The question asks whether subtracting the reference marginal relative entropy can lead to a strictly larger optimal contraction coefficient than requiring the two reference marginals to coincide.",
+      "statement": "Does there exist a finite-dimensional quantum channel $\\mathcal N\\colon A\\to B$ for which the complete contraction coefficient for Umegaki relative entropy is strictly smaller than its conditional contraction coefficient, $\\eta_{D_{\\mathrm U}}^c(\\mathcal N)<\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)$?\n\nFor a finite-dimensional quantum reference $R$, let $\\rho'$ and $\\sigma'$ be the outputs of $\\operatorname{id}_R\\otimes\\mathcal N$ on $\\rho_{RA}$ and $\\sigma_{RA}$. Let $\\rho_R$ and $\\sigma_R$ be the reference marginals, and write $m=D_{\\mathrm U}(\\rho_R\\Vert\\sigma_R)$. The coefficients are\n\n$$\n\\eta_{D_{\\mathrm U}}^c(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\\rho_R=\\sigma_R}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')}{D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})},\n\\qquad\n\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)=\n\\sup_{R,\\rho_{RA},\\sigma_{RA}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')-m}\n     {D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})-m}.\n$$",
+      "title": "Can Umegaki relative entropy separate complete and conditional contraction?"
+    },
+    "zh": {
+      "contribution": "冻结命题询问是否存在有限维量子信道，使乌梅垣相对熵的完全收缩系数严格小于条件收缩系数。形式化保留任意有限维参照、有限支撑分支、正分母和空优化取零的约定。",
+      "credit": "Christoph Hirche、Ian George、Theshani Nuradha 和 Mark M. Wilde 在论文第一版第九节第二条专门提出相对熵特例。Trureturing 随后证明任意有限维量子信道的两个乌梅垣相对熵收缩系数相等。",
+      "motivation": "当量子信道作用于带参照系统的联合态时，可以扣除参照边缘态已有的相对熵，也可以要求两个参照边缘态相同。本题问前一种处理是否可能使乌梅垣相对熵的最优收缩系数严格增大。",
+      "statement": "是否存在有限维量子信道 $\\mathcal N\\colon A\\to B$，使乌梅垣相对熵的完全收缩系数严格小于条件收缩系数，即 $\\eta_{D_{\\mathrm U}}^c(\\mathcal N)<\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)$？\n\n对任意有限维量子参照系统 $R$，记 $\\rho'$、$\\sigma'$ 为 $\\operatorname{id}_R\\otimes\\mathcal N$ 分别作用于 $\\rho_{RA}$、$\\sigma_{RA}$ 的输出态。以 $\\rho_R$、$\\sigma_R$ 表示参照边缘态，记 $m=D_{\\mathrm U}(\\rho_R\\Vert\\sigma_R)$。这两个系数定义为\n\n$$\n\\eta_{D_{\\mathrm U}}^c(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\\rho_R=\\sigma_R}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')}{D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})},\n\\qquad\n\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)=\n\\sup_{R,\\rho_{RA},\\sigma_{RA}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')-m}\n     {D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})-m}.\n$$",
+      "title": "乌梅垣相对熵的完全与条件收缩系数能否严格分离？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205051-2BED-UmegakiCompleteConditionalContractionGap",
+  "review_scope": {
+    "boundary_cases": "Singular densities are permitted. A pair with finite input entropy has finite output and marginal entropies by data processing. Zero denominators are excluded and an empty ratio set gives coefficient zero.",
+    "correspondence": {
+      "conclusion": "The complete coefficient is strictly smaller than the conditional coefficient for the same channel. The proposition asks for a witness to the strict comparison.",
+      "correspondence": "The target uses matrix positivity and trace one, channel amplification and partial trace, support inclusion as reverse nullspace inclusion, and real least upper bounds of the corresponding ratio sets with zero adjoined.",
+      "definitions": "Definition Two gives the complete ratio with equal reference marginals and the conditional ratio after marginal subtraction on both sides. Equation Three dot Two gives the finite relative entropy and its support convention.",
+      "hypotheses": "The witness is a completely positive trace-preserving map between arbitrary finite matrix systems. Both optimizations range over all finite quantum references and density-state pairs with admissible finite positive denominators.",
+      "reviewer": "site-review-UdgidQNnFBoT4ZjhQ-WQmGBW3G5OCEuEiHRziT1svtA",
+      "scope": "The source explicitly singles out relative entropy inside the general faithful-divergence question. The qubit depolarizing comparison on page twenty gives a fixed-channel instance of the same comparison. The frozen claim allows all finite channels.",
+      "source_statement": "Section Nine, second bullet, explicitly asks for a concrete separation and singles out quantum relative entropy. The frozen question fixes that divergence to the trace-log definition from Section Three."
+    },
+    "dependencies": "The frozen target uses Mathlib operations for complex matrices, positivity, completely positive maps, continuous functional calculus and real suprema. The fixed Trureturing equality is a subsequent disproof citation.",
+    "domains": "Finite coordinate types represent arbitrary finite-dimensional complex quantum systems. Each ratio quantifies independently over all finite reference index types and over both joint density states.",
+    "nonvacuity": "A qubit identity channel, one-dimensional reference and distinct states with the second state maximally mixed give a positive finite denominator for each ratio. Empty coordinate spaces provide no strict-separation witness.",
+    "preparer": "site-publication-d32bdd2ee0eba0ac8c8a27e420977a7826948813",
+    "reviewer": "site-review-UdgidQNnFBoT4ZjhQ-WQmGBW3G5OCEuEiHRziT1svtA",
+    "source_sha256": "80045db8c46db7a60b15cd96ade9f5b9d20cb38979001774a0cad660e64a4221",
+    "target_digest": "defe7d8fc5fe770dcf0220705b065a6fb1f3490f9836f722c6395340fdf37edc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche",
+      "Ian George",
+      "Theshani Nuradha",
+      "Mark M. Wilde"
+    ],
+    "locator": "Section Nine, second bullet, printed page seventy-two, the sentence singling out relative entropy.",
+    "path": "README.md",
+    "prior_credit": "Hirche, George, Nuradha, and Wilde posed the relative entropy subquestion. Trureturing proved that the two coefficients coincide for every finite-dimensional quantum channel.",
+    "revision": "d32bdd2ee0eba0ac8c8a27e420977a7826948813",
+    "sha256": "80045db8c46db7a60b15cd96ade9f5b9d20cb38979001774a0cad660e64a4221"
+  },
+  "source_digest": "80045db8c46db7a60b15cd96ade9f5b9d20cb38979001774a0cad660e64a4221",
+  "sources": {
+    "README.md": {
+      "sha256": "80045db8c46db7a60b15cd96ade9f5b9d20cb38979001774a0cad660e64a4221"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic\nimport Mathlib.Data.Matrix.Composition\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A density matrix may be singular. -/\ndef HGNWUmegakiGap.State (A : Type) [Fintype A] [DecidableEq A] :=\n  {ρ : CStarMatrix A A ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\ndef HGNWUmegakiGap.TracePreserving {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ)) : Prop :=\n  ∀ X : CStarMatrix A A ℂ, Matrix.trace (Φ X) = Matrix.trace X\n\nopen HGNWUmegakiGap\n\nnoncomputable def HGNWUmegakiGap.blocks (R A : Type)\n    [Fintype R] [DecidableEq R] [Fintype A] [DecidableEq A] :\n    CStarMatrix R R (CStarMatrix A A ℂ) ≃⋆ₐ[ℂ] CStarMatrix (R × A) (R × A) ℂ :=\n  StarAlgEquiv.ofAlgEquiv\n    ((CStarMatrix.ofMatrixStarAlgEquiv (n := R)).symm.toAlgEquiv.trans\n      ((Matrix.compAlgEquiv R A ℂ ℂ).trans\n        (CStarMatrix.ofMatrixStarAlgEquiv (n := R × A)).toAlgEquiv))\n    (by\n      intro X\n      ext ⟨i, a⟩ ⟨j, b⟩\n      change (star X) i j a b = star (X j i b a)\n      rw [CStarMatrix.star_apply, CStarMatrix.star_apply])\n\n/-- Apply the channel entrywise to the reference-indexed blocks. -/\nnoncomputable def HGNWUmegakiGap.jointOutput {R A B : Type}\n    [Fintype R] [DecidableEq R]\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (hΦ : TracePreserving Φ) (ρ : State (R × A)) : State (R × B) := by\n  let X := (blocks R A).symm ρ.val\n  have hX : 0 ≤ X := map_nonneg (blocks R A).symm ρ.property.1\n  refine ⟨blocks R B (X.map Φ), ?_, ?_⟩\n  · exact map_nonneg (blocks R B) (CompletelyPositiveMap.map_cstarMatrix_nonneg Φ X hX)\n  · calc\n      Matrix.trace (blocks R B (X.map Φ)) = ∑ i : R, Matrix.trace (Φ (X i i)) := by\n        change (∑ p : R × B, (blocks R B (X.map Φ)) p p) =\n          ∑ i : R, ∑ b : B, Φ (X i i) b b\n        rw [Fintype.sum_prod_type] <;> rfl\n      _ = ∑ i : R, Matrix.trace (X i i) := by\n        exact Finset.sum_congr rfl (fun i _ => hΦ (X i i))\n      _ = Matrix.trace ρ.val := by\n        change (∑ i : R, ∑ a : A, ρ.val (i, a) (i, a)) =\n          ∑ p : R × A, ρ.val p p\n        rw [Fintype.sum_prod_type]\n      _ = 1 := ρ.property.2\n\n/-- Trace out the channel input, retaining the reference state. -/\nnoncomputable def HGNWUmegakiGap.marginal {R A : Type}\n    [Fintype R] [DecidableEq R] [Fintype A] [DecidableEq A]\n    (ρ : State (R × A)) : State R := by\n  let X := CStarMatrix.ofMatrix.symm ρ.val\n  let M : Matrix R R ℂ := fun i j => ∑ a : A, X (i, a) (j, a)\n  refine ⟨CStarMatrix.ofMatrix M, ?_, ?_⟩\n  · have hX : X.PosSemidef := Matrix.nonneg_iff_posSemidef.mp\n        (map_nonneg CStarMatrix.ofMatrixStarAlgEquiv.symm ρ.property.1)\n    have hM : M = ∑ a : A, X.submatrix (fun i => (i, a)) (fun j => (j, a)) := by\n      ext i j\n      simp [M, Matrix.sum_apply, Matrix.submatrix_apply]\n    apply map_nonneg CStarMatrix.ofMatrixStarAlgEquiv\n    apply Matrix.PosSemidef.nonneg\n    rw [hM]\n    exact Matrix.posSemidef_sum _ (fun a _ => hX.submatrix (fun i => (i, a)))\n  · change (∑ i : R, ∑ a : A, ρ.val (i, a) (i, a)) = 1\n    have htrace : (∑ p : R × A, ρ.val p p) = 1 := ρ.property.2\n    rw [Fintype.sum_prod_type] at htrace\n    exact htrace\n\n/-- Reverse inclusion of the nullspaces is inclusion of the supports. -/\ndef HGNWUmegakiGap.supportContained {A : Type} [Fintype A] [DecidableEq A]\n    (ρ σ : State A) : Prop :=\n  {v : A → ℂ | Matrix.mulVec σ.val v = 0} ⊆\n    {v : A → ℂ | Matrix.mulVec ρ.val v = 0}\n\n/-- The trace-log expression on pairs with finite Umegaki relative entropy. -/\nnoncomputable def HGNWUmegakiGap.finiteEntropy {A : Type} [Fintype A] [DecidableEq A]\n    (ρ σ : State A) : ℝ :=\n  (Matrix.trace (ρ.val * (CFC.log ρ.val - CFC.log σ.val))).re\n\nnoncomputable def HGNWUmegakiGap.conditionalDeficit {R A : Type}\n    [Fintype R] [DecidableEq R] [Fintype A] [DecidableEq A]\n    (ρ σ : State (R × A)) : ℝ :=\n  finiteEntropy ρ σ - finiteEntropy (marginal ρ) (marginal σ)\n\nnoncomputable def HGNWUmegakiGap.completeRatios {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (hΦ : TracePreserving Φ) : Set ℝ :=\n  {x | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n    letI := fR\n    letI := dR\n    ∃ ρ σ : State (R × A),\n      supportContained ρ σ ∧ marginal ρ = marginal σ ∧ 0 < finiteEntropy ρ σ ∧\n      x = finiteEntropy (jointOutput Φ hΦ ρ) (jointOutput Φ hΦ σ) / finiteEntropy ρ σ}\n\nnoncomputable def HGNWUmegakiGap.conditionalRatios {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (hΦ : TracePreserving Φ) : Set ℝ :=\n  {x | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n    letI := fR\n    letI := dR\n    ∃ ρ σ : State (R × A),\n      supportContained ρ σ ∧ 0 < conditionalDeficit ρ σ ∧\n      x = conditionalDeficit (jointOutput Φ hΦ ρ) (jointOutput Φ hΦ σ) /\n        conditionalDeficit ρ σ}\n\ndef wishpool_target_prop : Prop :=\n  ∃ (A B : Type) (fA : Fintype A) (dA : DecidableEq A)\n    (fB : Fintype B) (dB : DecidableEq B),\n    letI := fA\n    letI := dA\n    letI := fB\n    letI := dB\n    ∃ (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n      (hΦ : TracePreserving Φ),\n      sSup (insert 0 (HGNWUmegakiGap.completeRatios Φ hΦ)) <\n        sSup (insert 0 (HGNWUmegakiGap.conditionalRatios Φ hΦ))\n",
+    "state": "preparing",
+    "target_digest": "defe7d8fc5fe770dcf0220705b065a6fb1f3490f9836f722c6395340fdf37edc"
+  },
+  "target_id": "proposition"
+}
