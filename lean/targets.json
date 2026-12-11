@@ -24,6 +24,30 @@
           "value": "本题检验对于量子相对熵，扣除参照边缘散度与要求参照边缘态相同这两种处理是否可能得到不同的最优收缩系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Singular densities are permitted. A pair with finite input entropy has finite output and marginal entropies by data processing. Zero denominators are excluded and an empty ratio set gives coefficient zero.",
+        "correspondence": {
+          "conclusion": "The complete coefficient is strictly smaller than the conditional coefficient for the same channel. The proposition asks for a witness to the strict comparison.",
+          "correspondence": "The target uses matrix positivity and trace one, channel amplification and partial trace, support inclusion as reverse nullspace inclusion, and real least upper bounds of the corresponding ratio sets with zero adjoined.",
+          "definitions": "Definition Two gives the complete ratio with equal reference marginals and the conditional ratio after marginal subtraction on both sides. Equation Three dot Two gives the finite relative entropy and its support convention.",
+          "hypotheses": "The witness is a completely positive trace-preserving map between arbitrary finite matrix systems. Both optimizations range over all finite quantum references and density-state pairs with admissible finite positive denominators.",
+          "reviewer": "site-review-UdgidQNnFBoT4ZjhQ-WQmGBW3G5OCEuEiHRziT1svtA",
+          "scope": "The source explicitly singles out relative entropy inside the general faithful-divergence question. The qubit depolarizing comparison on page twenty gives a fixed-channel instance of the same comparison. The frozen claim allows all finite channels.",
+          "source_statement": "Section Nine, second bullet, explicitly asks for a concrete separation and singles out quantum relative entropy. The frozen question fixes that divergence to the trace-log definition from Section Three."
+        },
+        "dependencies": "The frozen target uses Mathlib operations for complex matrices, positivity, completely positive maps, continuous functional calculus and real suprema. The fixed Trureturing equality is a subsequent disproof citation.",
+        "domains": "Finite coordinate types represent arbitrary finite-dimensional complex quantum systems. Each ratio quantifies independently over all finite reference index types and over both joint density states.",
+        "evidence": {
+          "audit_sha256": "e6d9d720027cf1f23264ca6ca992dc3acde77a4d57730c14082b66ac3b34bebe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6684367ba2ef3b637092ff4b7c50f757d018c1601bfb146019a6bd31394c9032"
+        },
+        "nonvacuity": "A qubit identity channel, one-dimensional reference and distinct states with the second state maximally mixed give a positive finite denominator for each ratio. Empty coordinate spaces provide no strict-separation witness.",
+        "preparer": "site-publication-d32bdd2ee0eba0ac8c8a27e420977a7826948813",
+        "reviewer": "site-review-UdgidQNnFBoT4ZjhQ-WQmGBW3G5OCEuEiHRziT1svtA",
+        "source_sha256": "80045db8c46db7a60b15cd96ade9f5b9d20cb38979001774a0cad660e64a4221",
+        "target_digest": "defe7d8fc5fe770dcf0220705b065a6fb1f3490f9836f722c6395340fdf37edc"
+      },
       "source": {
         "authors": [
           "Christoph Hirche",
@@ -37,7 +61,7 @@
         "revision": "d32bdd2ee0eba0ac8c8a27e420977a7826948813",
         "sha256": "80045db8c46db7a60b15cd96ade9f5b9d20cb38979001774a0cad660e64a4221"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "defe7d8fc5fe770dcf0220705b065a6fb1f3490f9836f722c6395340fdf37edc"
     }
   }

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If the input type is empty, there are no trace-one inputs and both coefficients equal zero. If only the output type is empty, trace preservation fails on an input matrix of trace one.",
+      "clause": "strict-separation",
+      "conclusion": "The strict order places the complete supremum on the left and the conditional supremum on the right, exactly the separation in Section Nine.",
+      "definitions": "The two operands of the strict order are the real suprema of the complete and conditional Umegaki ratio sets for that channel.",
+      "dependencies": "Definition Two fixes the coefficient definitions, Remark Two fixes the denominator and zero conventions, and Equation Three dot Two fixes the divergence.",
+      "hypotheses": "Trace preservation is imposed on all matrices. Finiteness and decidable equality provide finite coordinate systems for both spaces.",
+      "nonvacuity": "Finite types include ordinary qubit coordinate spaces, and completely positive trace-preserving maps exist, for example the identity channel.",
+      "quantifiers": "The outer existential selects finite input and output types and a single completely positive, trace-preserving channel. The internal reference optimizations are unbounded in dimension.",
+      "scope_and_credit": "The four paper authors posed this expressly mentioned relative entropy instance. The fixed Trureturing equality covers every channel quantified here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state on a zero-dimensional coordinate type would have zero trace, so it contributes no pairs. A one-dimensional reference is an admissible quantum system.",
+      "clause": "finite-systems-and-states",
+      "conclusion": "The quantifications cover joint density-operator pairs on every finite reference system, with no common bound on the reference dimension.",
+      "definitions": "A density state is a complex square matrix with nonnegative operator order and trace one. A product index models the tensor product of the underlying finite systems.",
+      "dependencies": "The independent reference binders are in the two ratio definitions, and nonnegative complex matrices are identified with positive semidefinite operators.",
+      "hypotheses": "The classes supply finite index sets and diagonal sums. The state subtype admits all positive semidefinite trace-one matrices, including singular ones.",
+      "nonvacuity": "The maximally mixed qubit state and a qubit rank-one projector furnish genuine density states, so both full-rank and singular states occur.",
+      "quantifiers": "Each ratio set quantifies over an arbitrary finite reference type and a pair of states on the product of the reference and channel input.",
+      "scope_and_credit": "Definition Two on page eight optimizes over the reference size and both joint states. The four original authors identify the difficulty of the unbounded references.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proof of statehood uses positivity and trace preservation on all blocks and therefore applies to singular joint inputs as well.",
+      "clause": "reference-amplification",
+      "conclusion": "The construction produces joint output density matrices with the same reference and with the channel output system in place of the input.",
+      "definitions": "The block equivalence groups entries by reference indices. Applying the channel to every input block implements the identity on the reference tensored with the channel.",
+      "dependencies": "The construction depends on the matrix block star algebra equivalence and the completely positive map positivity theorem for block matrices.",
+      "hypotheses": "Complete positivity yields positive amplified matrices. Trace preservation on all input blocks gives the new trace-one condition by summing diagonal blocks.",
+      "nonvacuity": "For a one-dimensional reference, the block amplification specializes to the original channel on the joint input state.",
+      "quantifiers": "For each finite reference and compatible channel, the output construction applies independently to each of the two joint states.",
+      "scope_and_credit": "Equation Three dot One identifies the amplified output, and Equations Two dot Thirteen and Two dot Fourteen use this output in both numerators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Partial trace and channel amplification preserve finiteness of relative entropy on supported pairs by data processing, including singular marginals.",
+      "clause": "reference-marginals",
+      "conclusion": "The complete ratio compares equal input marginals. In the conditional deficit, the output marginal divergence equals the input marginal divergence by reference preservation.",
+      "definitions": "Each marginal matrix entry sums the joint matrix entries with equal channel-system index. This is the reference-system partial trace.",
+      "dependencies": "The matrix entry sums in the frozen marginal and the channel trace-preservation hypothesis imply reference marginal preservation.",
+      "hypotheses": "Positivity follows by summing positive principal submatrices and the trace stays one. Trace preservation of each channel block preserves the marginal entry.",
+      "nonvacuity": "With one-dimensional reference both reference marginals are the unique trace-one scalar state, whose divergence from itself is zero.",
+      "quantifiers": "The partial trace is applied to each input and output state over its channel system, for any finite quantum reference.",
+      "scope_and_credit": "Definition Two and Remark One of the paper give the common marginal subtraction. The cited upstream module records the marginal preservation lemma.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite trace is independent of log assignments on kernels because the first state is supported inside the second. This permits singular density matrices.",
+      "clause": "support-and-relative-entropy",
+      "conclusion": "On this branch the finite trace expression is the divergence in the paper, and the excluded branch is the positive-infinity case.",
+      "definitions": "For positive semidefinite operators, the support is the orthogonal complement of the nullspace. The finite entropy takes the real trace of the first density multiplied by the logarithm difference.",
+      "dependencies": "The frozen representation uses matrix nullspaces and functional-calculus log. The support-aware upstream definition uses the same finite real trace expression.",
+      "hypotheses": "The ratio domains require the nullspace of the second state to be contained in that of the first. This is exactly the finite Umegaki branch.",
+      "nonvacuity": "A pure first state against a maximally mixed second state has finite strictly positive entropy, while the reverse ordered pair in dimension two fails support containment.",
+      "quantifiers": "For each ordered pair of density states on a finite matrix space, the support predicate tests the support of the first state against the second.",
+      "scope_and_credit": "Equation Three dot Two of the original paper supplies the support rule and trace formula. This fixes the original authors’ relative entropy case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair of equal states has zero input divergence and is excluded. Finite supported pairs give finite output entropy by data processing.",
+      "clause": "complete-ratios",
+      "conclusion": "Every such ratio is a candidate for the complete coefficient and the equality of reference marginals is imposed explicitly.",
+      "definitions": "The numerator is the Umegaki divergence after amplification and the denominator is the Umegaki divergence of the input pair.",
+      "dependencies": "The complete ratio uses the joint output construction, partial trace, support predicate and trace-log entropy immediately above it.",
+      "hypotheses": "The input pair must be supported, have equal reference marginals and have strictly positive finite joint divergence.",
+      "nonvacuity": "At a one-dimensional reference and qubit identity channel, a pure first state and a maximally mixed second state yield a complete ratio of one.",
+      "quantifiers": "The complete ratio set ranges over every finite reference and both joint input states, with a witness value for each admissible pair.",
+      "scope_and_credit": "This is Equation Two dot Thirteen with the denominator rule of Remark Two and with relative entropy substituted for the general divergence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive joint divergence can have zero deficit if all distinguishing information is in the reference. The strict positivity guard excludes that pair.",
+      "clause": "conditional-ratios",
+      "conclusion": "The set consists of all admissible ratios of the output deficit to the input deficit, whose supremum defines the conditional coefficient.",
+      "definitions": "The denominator is the input joint entropy minus the reference marginal entropy. The numerator is the output joint entropy minus the same marginal entropy.",
+      "dependencies": "The deficit is used at both channel input and output. Computing the marginal again after the channel yields the same marginal term by trace preservation.",
+      "hypotheses": "The joint input support relation and the strict positivity of the input deficit are the admissibility conditions. Only the complete ratio imposes equal marginals.",
+      "nonvacuity": "The unit reference with an input pair of strictly positive finite divergence gives a strictly positive deficit because its marginal entropy is zero.",
+      "quantifiers": "The conditional ratio set ranges over every finite reference and both joint states, allowing unequal reference marginals.",
+      "scope_and_credit": "Equations Two dot Fourteen and Two dot Fifteen specify the subtraction and domain. Corollary One relates this coefficient to conditional mutual information.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unsupported joint input has infinite divergence. The marginal divergence is at most the joint divergence and an infinity-minus-infinity expression gives no finite admissible deficit.",
+      "clause": "admissibility",
+      "conclusion": "Each division uses the denominator strictly greater than zero stipulated by Remark Two, and both conditional subtractions are well-defined.",
+      "definitions": "The input support test selects finite joint entropy, and the difference in the conditional ratio is computed as a finite real number.",
+      "dependencies": "Equation Two dot One supplies data processing, and the fixed upstream ratio-domain lemmas verify the support-aware comparison and the bounds on the deficits.",
+      "hypotheses": "Data processing for amplification and partial trace makes output and marginal divergences finite for every supported input pair.",
+      "nonvacuity": "Distinct qubit states against a full-rank second state with trivial reference pass both finiteness and positivity filters.",
+      "quantifiers": "The finiteness and positivity filters are applied to every ordered pair considered by either coefficient optimization.",
+      "scope_and_credit": "Remark Two of the original version supplies the general finite positive denominator rule for all ratio optimizations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If there are no pairs with a positive finite denominator, the inserted singleton gives the exact coefficient in Remark Two.",
+      "clause": "empty-supremum",
+      "conclusion": "For an empty ratio set the supremum is zero. With any admissible ratio, inserting zero preserves the supremum.",
+      "definitions": "The operation inserts real zero into each ratio set before taking its real supremum.",
+      "dependencies": "The two ratio sets have real suprema by their bounds. Equation Two dot Seventeen states the bounds for the paper coefficients.",
+      "hypotheses": "Data processing and preservation of the reference marginal place every admissible ratio between zero and one.",
+      "nonvacuity": "The optimization also admits nonempty cases, for example the qubit identity ratio of one with a one-dimensional reference.",
+      "quantifiers": "The zero convention is applied separately to the complete and conditional optimizations for each finite channel.",
+      "scope_and_credit": "Remark Two explicitly fixes this convention for the source. The fixed Trureturing coefficient definitions use the same inserted zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6684367ba2ef3b637092ff4b7c50f757d018c1601bfb146019a6bd31394c9032",
+  "repository": "lean4human/L4H-20261211-205051-2BED-UmegakiCompleteConditionalContractionGap",
+  "reviewer_operation": "site-review-UdgidQNnFBoT4ZjhQ-WQmGBW3G5OCEuEiHRziT1svtA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The explicit relative entropy instance in the second bullet of Section Nine is the entire existential question frozen here. The source anchors cover completely positive trace-preserving channels, all finite references and joint density states, the support-aware trace expression, both ratio definitions, admissible denominators, the zero convention and the strict direction. The fixed-channel example on page twenty lies inside this channel quantifier, and the subsequent universal equality addresses the whole frozen statement.",
+  "source_digest": "80045db8c46db7a60b15cd96ade9f5b9d20cb38979001774a0cad660e64a4221",
+  "target_id": "proposition"
+}
