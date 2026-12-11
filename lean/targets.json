@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205051-2BED-UmegakiCompleteConditionalContractionGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite-dimensional quantum channel $\\mathcal N\\colon A\\to B$ for which the complete contraction coefficient for Umegaki relative entropy is strictly smaller than its conditional contraction coefficient, $\\eta_{D_{\\mathrm U}}^c(\\mathcal N)<\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)$?\n\nFor a finite-dimensional quantum reference $R$, let $\\rho'$ and $\\sigma'$ be the outputs of $\\operatorname{id}_R\\otimes\\mathcal N$ on $\\rho_{RA}$ and $\\sigma_{RA}$. Let $\\rho_R$ and $\\sigma_R$ be the reference marginals, and write $m=D_{\\mathrm U}(\\rho_R\\Vert\\sigma_R)$. The coefficients are\n\n$$\n\\eta_{D_{\\mathrm U}}^c(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\\rho_R=\\sigma_R}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')}{D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})},\n\\qquad\n\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)=\n\\sup_{R,\\rho_{RA},\\sigma_{RA}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')-m}\n     {D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})-m}.\n$$",
+          "title": "Can Umegaki relative entropy separate complete and conditional contraction?",
+          "value": "The question tests whether marginal subtraction and the equal reference marginal restriction can produce different optimal coefficients for quantum relative entropy."
+        },
+        "zh": {
+          "statement": "是否存在有限维量子信道 $\\mathcal N\\colon A\\to B$，使乌梅垣相对熵的完全收缩系数严格小于条件收缩系数，即 $\\eta_{D_{\\mathrm U}}^c(\\mathcal N)<\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)$？\n\n对任意有限维量子参照系统 $R$，记 $\\rho'$、$\\sigma'$ 为 $\\operatorname{id}_R\\otimes\\mathcal N$ 分别作用于 $\\rho_{RA}$、$\\sigma_{RA}$ 的输出态。以 $\\rho_R$、$\\sigma_R$ 表示参照边缘态，记 $m=D_{\\mathrm U}(\\rho_R\\Vert\\sigma_R)$。这两个系数定义为\n\n$$\n\\eta_{D_{\\mathrm U}}^c(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\\rho_R=\\sigma_R}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')}{D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})},\n\\qquad\n\\eta_{D_{\\mathrm U}}^\\Delta(\\mathcal N)=\n\\sup_{R,\\rho_{RA},\\sigma_{RA}}\n\\frac{D_{\\mathrm U}(\\rho'\\Vert\\sigma')-m}\n     {D_{\\mathrm U}(\\rho_{RA}\\Vert\\sigma_{RA})-m}.\n$$",
+          "title": "乌梅垣相对熵的完全与条件收缩系数能否严格分离？",
+          "value": "本题检验对于量子相对熵，扣除参照边缘散度与要求参照边缘态相同这两种处理是否可能得到不同的最优收缩系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche",
+          "Ian George",
+          "Theshani Nuradha",
+          "Mark M. Wilde"
+        ],
+        "locator": "Section Nine, second bullet, printed page seventy-two, the sentence singling out relative entropy.",
+        "path": "README.md",
+        "prior_credit": "Hirche, George, Nuradha, and Wilde posed the relative entropy subquestion. Trureturing proved that the two coefficients coincide for every finite-dimensional quantum channel.",
+        "revision": "d32bdd2ee0eba0ac8c8a27e420977a7826948813",
+        "sha256": "80045db8c46db7a60b15cd96ade9f5b9d20cb38979001774a0cad660e64a4221"
+      },
+      "state": "preparing",
+      "target_digest": "defe7d8fc5fe770dcf0220705b065a6fb1f3490f9836f722c6395340fdf37edc"
+    }
+  }
 }
